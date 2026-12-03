@@ -1,0 +1,28 @@
+services:
+  josepepe:
+    image: postgres:latest
+    container_name: postgres-compose
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "${POSTGRES_PORT}:5432"
+    networks:
+      - red-iujo
+  pgadmin: 
+    image: elestio/pgadmin:latest
+    container_name: pgadmin-compose
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: "admin@iujo.com"
+      PGADMIN_DEFAULT_PASSWORD: "admin"
+    ports: 
+      - "5052:80"
+    depends_on:
+      - josepepe
+    networks: 
+      - red-iujo
+  
+networks: 
+  red-iujo:
+    driver: bridge
